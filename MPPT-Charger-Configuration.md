@@ -3,15 +3,19 @@
 | Configuration | Absorption Voltage | Float voltage |
 |---------------|--------------------|---------------|
 | Default | 28.8 | 27.6 |
-| Recomended by Victron | 28.4 - 29.2 | 27 - 27.6 |
-| Defined Configuration | 28.5 | 27.3 |
+| [Recomended by Victron](https://www.victronenergy.com.es/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf) | 28.4 - 29.2 | 27 - 27.6 |
+| [AGM Victron 2013](https://www.victronenergy.com/upload/documents/Manual-BlueSolar-MPPT-Charge-Controller-12V-24V-40A-EN_FR_DE_ES.pdf) | 29.2 | 26.8 |
+| [BD Battery AGM](http://bdbatteries.com/mcharging_procedures.php) | 28.4-28.8 | 26.4 - 26.6 |
+| Max Voltages [Century Batteries](http://www.centurybatteries.com.au/content/documents/battery-talk/issue-2-battery-talk-battery-charging.pdf) | 29.2 - 29.6 | 26.4 - 27.6 |
+| [Wikipedia Entry Float Voltage](https://en.wikipedia.org/wiki/Float_voltage) |   | 27.24 |
+| **Defined Configuration** | 28.5 | 27 |
 
   * AGM batteries are not recommended to be Equalized, so equalization will be inhibited.
 
-### Resources ###
-  - [Victron Batteries](https://www.victronenergy.com.es/upload/documents/Datasheet-GEL-and-AGM-Batteries-EN.pdf)
+### Other Resources ###
   - [Rolls Battery, AGM Charging](http://support.rollsbattery.com/support/solutions/articles/4345-agm-charging)
   - [Battery University Article on AGM](http://batteryuniversity.com/learn/article/absorbent_glass_mat_agm)
+  - [Mastervolt Charging batteries](http://www.mastervolt.com/news/charging-batteries/)
 
 ## Current Limiting ##
 
@@ -31,9 +35,49 @@ Our Battery is 22Ah rated @ C_{20}, our consumption of the battery will be appro
 | Default | 15 A |
 | Defined | 5 A |
 
+## Charging time ##
+
+
 ## Discharge profile ##
 
+### Peukert’s Law ###
+
+Devised more than a century ago by the battery pioneers Peukert (1897) and Schroder (1894).
+Peukert’s Law describes the effect of different discharge values on the capacity of a battery, i.e. that battery capacity is reduced at higher discharge rates. All Mastervolt battery monitors take this equation into account so you will always know the correct status of your batteries.
+
+Peukert’s Law does not apply for Lithium Ion batteries as the connected load will have no effect on the available capacity.
+
+The Peukert formula for battery capacity at a given discharge current is:
+
+    C_p = I^n * t
+
+Where:
+  - C_p :  battery capacity available with the given discharge current
+  - I : the discharge current level
+  - n : the Peukert exponent = (log(T2) - log(T1))/(log(I1)-log(I2))
+    + T : Discharge time in hours
+    + I1, I2 and T1, T2 can be found by carrying out two discharge tests. This involves draining the battery twice at two different current levels.
+      * One high (I1) – 50% of battery capacity, say – and one low (I2) – around 5%. 
+      * In each of the tests, the time T1 and T2 that passes before battery voltage has dropped to 10.5 volt is recorded. 
+      * Carrying out two discharge tests is not always simple. Often, no large load will be available or there will be no time for a slow discharge test. 
+
+### Constant Current Discharge ###
 Add Discharge Graph obtained from [Here](http://www.evdl.org/docs/deka-vrr.pdf)
+
+### Open Circuit Voltage State of Charge ###
+
+| DOD (%) | 1 hr. Rate |8 hr. Rate | 20 hr. Rate | 120 hr. Rate |
+|---------|------------|-----------|-------------|--------------|
+| 10 | 12.23 | 12.62 | 12.65 | 12.79 |
+| 20 | 12.16 | 12.51 | 12.55 | 12.69 |
+| 30 | 12.07 | 12.39 | 12.42 | 12.55 |
+| 40 | 11.96 | 12.25 | 12.28 | 12.40 |
+| 50 | 11.83 | 12.11 | 12.13 | 12.22 |
+| 60 | 11.70 | 11.96 | 11.98 | 12.08 |
+| 70 | 11.55 | 11.79 | 11.81 | 11.90 |
+| 80 | 11.38 | 11.59 | 11.61 | 11.70 |
+| 90 | 11.15 | 11.32 | 11.34 | 11.43 |
+| 100 | 10.50 | 10.50 | 10.50 | 10.50 |
 
 ## Load Management ##
 
@@ -46,7 +90,6 @@ The MPPT Charger has several profiles of load management to protect the battery.
 | Convential 2 | 23.6 | 28.0 |
 
   - **Defined** : Conventional 2
-
 
 
 
