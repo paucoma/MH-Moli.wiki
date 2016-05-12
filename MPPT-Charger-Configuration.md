@@ -31,11 +31,13 @@ Our Battery is 22Ah rated @ C_{20}, our consumption of the battery will be appro
 | Default | 15 A |
 | Defined | 5 A |
 
+## Discharge profile ##
+
+Add Discharge Graph obtained from [Here](http://www.evdl.org/docs/deka-vrr.pdf)
+
 ## Load Management ##
 
 The MPPT Charger has several profiles of load management to protect the battery. One which is quite unclear of the operational behaviour is the Victron "BatteryLife Algorithm". The objective of this algorithm is to reach absorption at least once a week. It does so by seeing if the load consumes more than is available to charge the load disconnection voltage is increased day after day to ensure that absorption is reached approximately once a week. After that it is modulated to maintain this absorption frequency. This could be useful if there exists a load that is not "critical". Since this is not our case we will use a conventional algorithm which extends the operational region and allows a more predictable supply.
-
-Specifically Conventional Algorithm 1.
 
 | Configuration | Low voltage load disconnect | Low voltage load reconnect |
 |---------------|-----------------------------|----------------------------|
@@ -43,7 +45,7 @@ Specifically Conventional Algorithm 1.
 | Convential 1 | 22.2 | 26.2 |
 | Convential 2 | 23.6 | 28.0 |
 
-  - **Defined** : Conventional 1
+  - **Defined** : Conventional 2
 
 
 
